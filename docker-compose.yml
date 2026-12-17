@@ -1,11 +1,20 @@
 services:
   flowhistory:
     build: .
-    ports:
-      - "9473:8000"
-    environment:
-      - DEBUG=true
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-localhost,127.0.0.1}
-      - TZ=${TZ:-UTC}
-      - REQUIRE_AUTH=false
+    container_name: flowhistory
     restart: unless-stopped
+    ports:
+      - "9472:9472"
+    environment:
+      TZ: Europe/Amsterdam
+      ALLOWED_HOSTS: "localhost,127.0.0.1,192.168.50.15"
+      FLOWHISTORY_LOCAL_FLOWS_PATH: /nodered-data/flows.json
+      FLOWHISTORY_LOCAL_NAME: Node-RED
+    volumes:
+      - /volume2/docker/flowhistory/data:/app/data
+      - /volume2/docker/flowhistory/backups:/app/backups
+      - node-red_node-red-data:/nodered-data
+
+volumes:
+  node-red_node-red-data:
+    external: true
